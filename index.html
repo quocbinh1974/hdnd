@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kiểm phiếu — Bầu 3 (gạch tên) · NQ 41/2021 & CV 112/2021 · Bản Nâng Cấp</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --accent:#2563eb; --ok:#10b981; --bad:#ef4444; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:ui-sans-serif,system-ui,Segoe UI,Roboto; background:var(--bg); color:var(--ink)}
+  .wrap{max-width:1200px; margin:24px auto 56px; padding:0 16px}
+  h1{margin:0 0 8px 0; font-size:clamp(20px,2.4vw,30px)}
+  h3{margin:0 0 10px 0}
+  .sub{color:var(--muted); margin-bottom:16px}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(12,1fr)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .span-12{grid-column:span 12} .span-9{grid-column:span 9} .span-8{grid-column:span 8} .span-6{grid-column:span 6} .span-4{grid-column:span 4} .span-3{grid-column:span 3}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  label{font-weight:600; font-size:14px}
+  input[type="text"], input[type="number"], textarea, select{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; outline:none; background:#fff
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  table{width:100%; border-collapse:collapse}
+  th,td{padding:10px; border-bottom:1px solid var(--line); text-align:left; font-size:14px}
+  th{background:#f8fafc; font-weight:700}
+  .kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .stat{border:1px solid var(--line); border-radius:12px; padding:10px; background:#fafafa}
+  .stat .h{font-size:12px; color:var(--muted)} .stat .v{font-size:20px; font-weight:800; margin-top:2px}
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700}
+  .ok{background:#ecfdf5; color:#065f46} .bad{background:#fef2f2; color:#991b1b} .warn{background:#fffbeb; color:#92400e}
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer}
+  .btn.secondary{background:#0f172a0f; color:#0f172a}
+  .banner{border-radius:14px; padding:12px 14px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:8px}
+  .banner.ok{border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46}
+  .banner.bad{border:1px solid #fecaca; background:#fef2f2; color:#991b1b}
+  .note{font-size:12px; color:#64748b}
+  .mt8{margin-top:8px} .mt12{margin-top:12px} .mt16{margin-top:16px}
+  .printable{border:1px dashed var(--line); padding:16px; border-radius:12px; background:#fff}
+  .tools{display:flex; gap:10px; flex-wrap:wrap}
+  .table-mini input{width:100px}
+  .right{display:flex; justify-content:flex-end}
+  .nowrap{white-space:nowrap}
+  @media(max-width:1000px){ .span-9,.span-8,.span-6,.span-4,.span-3{grid-column:span 12} .kpi{grid-template-columns:1fr} }
+  @media print{
+    @page{ size:A4; margin:15mm 15mm 18mm 15mm }
+    body{background:#fff}
+    .no-print{display:none !important}
+    .card, .banner{border:none; box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kiểm phiếu kiểu “gạch tên” — 5 ứng cử viên, bầu 3</h1>
+  <div class="sub">QB_Dùng cho tổ bầu 5 lấy 3: A4 PDF-ready, mẫu số (NQ 41/2021), chữ ký & niêm phong, sheet nhiều tổ bầu, khóa/ẩn công thức.</div>
+
+  <div id="banner" class="banner ok no-print">
+    <div id="bannerText">Chưa kiểm tra — nhập số liệu và bấm “Kiểm tra phiếu”.</div>
+    <div class="note">Đối chiếu bắt buộc: ∑ ứng viên = V_tổng; 5·T = V + G; mỗi ứng viên ≤ T; Kiểm kê: Nhận = Phát + Đổi + Không dùng; Thu vào = Hợp lệ + Không hợp lệ; Cử tri = Thu vào.</div>
+  </div>
+
+  <div class="grid mt16">
+    <div class="card span-6">
+      <h3>1) Thông tin biên bản</h3>
+      <div class="grid">
+        <div class="span-6"><label for="toSo">Tổ bầu cử số</label><input id="toSo" type="text" placeholder="VD: 05 / AM"></div>
+        <div class="span-6"><label for="khuVuc">Khu vực bỏ phiếu</label><input id="khuVuc" type="text" placeholder="VD: Thôn Gò Sim"></div>
+        <div class="span-6">
+          <label for="capBauCu">Cấp bầu cử</label>
+          <select id="capBauCu">
+            <option value="ĐBQH">Đại biểu Quốc hội (ĐBQH)</option>
+            <option value="HĐND tỉnh">HĐND tỉnh</option>
+            <option value="HĐND huyện">HĐND huyện</option>
+            <option value="HĐND xã" selected>HĐND xã</option>
+          </select>
+        </div>
+        <div class="span-6"><label for="mauSo">Mẫu số (NQ 41/2021)</label><input id="mauSo" type="text" placeholder="VD: Mẫu số 24/HĐBC-HĐND (chỉnh theo thực tế)"></div>
+        <div class="span-6"><label for="thoiGianBB">Thời gian lập biên bản</label><input id="thoiGianBB" type="text" placeholder="VD: 19h30, 23/5/2021"></div>
+        <div class="span-6"><label for="diaDiem">Địa điểm</label><input id="diaDiem" type="text" placeholder="VD: Nhà văn hóa thôn …"></div>
+      </div>
+    </div>
+
+    <div class="card span-6">
+      <h3>2) Ứng cử viên</h3>
+      <div class="grid">
+        <div class="span-6"><label for="nameA">Ứng cử viên 1</label><input id="nameA" type="text" placeholder="A"></div>
+        <div class="span-6"><label for="nameB">Ứng cử viên 2</label><input id="nameB" type="text" placeholder="B"></div>
+        <div class="span-6"><label for="nameC">Ứng cử viên 3</label><input id="nameC" type="text" placeholder="C"></div>
+        <div class="span-6"><label for="nameD">Ứng cử viên 4</label><input id="nameD" type="text" placeholder="D"></div>
+        <div class="span-6"><label for="nameE">Ứng cử viên 5</label><input id="nameE" type="text" placeholder="E"></div>
+      </div>
+    </div>
+
+    <div class="card span-6">
+      <h3>3) Thống kê phiếu hợp lệ theo nhóm</h3>
+      <div class="grid">
+        <div class="span-4"><label for="N3">N3 — bầu 3 (gạch 2)</label><input id="N3" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="N2">N2 — bầu 2 (gạch 3)</label><input id="N2" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="N1">N1 — bầu 1 (gạch 4)</label><input id="N1" type="number" step="1" min="0" placeholder=""></div>
+      </div>
+      <div class="kpi mt12">
+        <div class="stat"><div class="h">Tổng phiếu hợp lệ (T = N3+N2+N1)</div><div id="kT" class="v">0</div></div>
+        <div class="stat"><div class="h">V_tổng = 3·N3 + 2·N2 + 1·N1</div><div id="kV" class="v">0</div></div>
+        <div class="stat"><div class="h">G_tổng = 2·N3 + 3·N2 + 4·N1</div><div id="kG" class="v">0</div></div>
+      </div>
+      <div class="note mt8">Bất biến: <b>5·T = V_tổng + G_tổng</b></div>
+    </div>
+
+    <div class="card span-6">
+      <h3>4) Kiểm kê theo CV 112/2021</h3>
+      <div class="grid">
+        <div class="span-4"><label for="nhan">Số phiếu nhận</label><input id="nhan" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="phat">Số phiếu phát ra (lần đầu)</label><input id="phat" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="doi">Số phiếu phát thêm do đổi (gạch hỏng)</label><input id="doi" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="khongdung">Số phiếu còn lại không dùng</label><input id="khongdung" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="thuvao">Số phiếu thu vào (trong hòm)</label><input id="thuvao" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="khonghl">Số phiếu không hợp lệ</label><input id="khonghl" type="number" step="1" min="0" placeholder=""></div>
+        <div class="span-4"><label for="cutri">Số cử tri đã tham gia bỏ phiếu</label><input id="cutri" type="number" step="1" min="0" placeholder=""></div>
+      </div>
+      <div class="note mt8">Kiểm: <b>Nhận = Phát + Đổi + Không dùng</b>; <b>Thu vào = Hợp lệ + Không hợp lệ</b>; <b>Cử tri = Thu vào</b> (đếm theo từng cấp).</div>
+    </div>
+
+    <div class="card span-12">
+      <h3>5) Số phiếu cho từng ứng cử viên</h3>
+      <table>
+        <thead><tr><th>Ứng cử viên</th><th>Số phiếu</th><th>Giới hạn</th><th>Trạng thái</th></tr></thead>
+        <tbody id="tbodyVotes"></tbody>
+      </table>
+      <div class="row mt12">
+        <div class="pill ok" id="sumVpill">∑ ứng viên = V_tổng</div>
+        <div class="pill ok" id="eq5Tpill">5·T = V + G</div>
+        <div class="pill ok" id="boundsPill">Mỗi ứng viên ≤ T</div>
+      </div>
+    </div>
+
+    <div class="card span-6">
+      <h3>6) Kết quả & Quota</h3>
+      <div class="kpi">
+        <div class="stat"><div class="h">Quota (quá bán) = ⌊T/2⌋ + 1</div><div id="quota" class="v">0</div></div>
+        <div class="stat"><div class="h">Số ứng viên đạt Quota</div><div id="numPassed" class="v">0</div></div>
+        <div class="stat"><div class="h">Còn thiếu để đủ 3 người</div><div id="needMore" class="v">3</div></div>
+      </div>
+      <div class="tools mt12 no-print">
+        <button id="btnCheck" class="btn" type="button">Kiểm tra phiếu</button>
+        <button id="btnCSV" class="btn secondary" type="button">Xuất .csv</button>
+        <button id="btnPrint" class="btn secondary" type="button">In biên bản (A4)</button>
+      </div>
+    </div>
+
+    <div class="card span-6">
+      <h3>7) Xếp hạng (cao → thấp)</h3>
+      <table>
+        <thead><tr><th>Hạng</th><th>Ứng cử viên</th><th>Phiếu</th><th>Đạt Quota?</th></tr></thead>
+        <tbody id="rankTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card span-12">
+      <h3>8) Sheet nhiều tổ bầu (tổng hợp)</h3>
+      <div class="note">Nhập theo từng tổ; hệ thống tự cộng tổng N3/N2/N1, T, V_tổng và phiếu ứng viên (A–E). Dùng khi tổng hợp toàn xã/phường.</div>
+      <div class="row mt8 no-print">
+        <button id="btnAddTo" class="btn secondary" type="button">+ Thêm dòng Tổ</button>
+        <button id="btnDelTo" class="btn secondary" type="button">− Xóa dòng cuối</button>
+      </div>
+      <div class="table-mini mt8">
+        <table id="multiTable">
+          <thead>
+            <tr>
+              <th class="nowrap">Tổ</th>
+              <th>N3</th><th>N2</th><th>N1</th>
+              <th class="nowrap">T(=N3+N2+N1)</th>
+              <th class="nowrap">A</th><th class="nowrap">B</th><th class="nowrap">C</th><th class="nowrap">D</th><th class="nowrap">E</th>
+              <th class="nowrap">∑ứng viên</th>
+              <th class="nowrap">V_tổng</th>
+            </tr>
+          </thead>
+          <tbody id="multiBody"></tbody>
+          <tfoot>
+            <tr>
+              <th>TỔNG</th>
+              <th id="mN3">0</th><th id="mN2">0</th><th id="mN1">0</th>
+              <th id="mT">0</th>
+              <th id="mA">0</th><th id="mB">0</th><th id="mC">0</th><th id="mD">0</th><th id="mE">0</th>
+              <th id="mSumV">0</th>
+              <th id="mVt">0</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="note mt8">Kiểm tra mỗi dòng: ∑ứng viên phải = V_tổng (= 3·N3 + 2·N2 + 1·N1).</div>
+    </div>
+
+    <div class="card span-12">
+      <h3>9) Mẫu biên bản (in sẵn)</h3>
+      <div class="printable" id="bbPreview">
+        <div style="text-align:center; font-weight:700; text-transform:uppercase">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div style="text-align:center; font-weight:700">Độc lập - Tự do - Hạnh phúc</div>
+        <hr>
+        <div style="display:flex; justify-content:space-between">
+          <div><b>Cấp bầu cử:</b> <span data-bind="capBauCu">……</span></div>
+          <div><b>Mẫu số:</b> <span data-bind="mauSo">……</span> (NQ 41/2021)</div>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:18px; text-transform:uppercase; margin-top:6px">BIÊN BẢN KIỂM PHIẾU</div>
+        <div><b>Tổ bầu cử số:</b> <span data-bind="toSo">……</span>; <b>Khu vực bỏ phiếu:</b> <span data-bind="khuVuc">……</span>; <b>Địa điểm:</b> <span data-bind="diaDiem">……</span></div>
+        <div><b>Thời gian lập biên bản:</b> <span data-bind="thoiGianBB">……</span></div>
+        <br>
+        <div><b>I. Kiểm kê phiếu (CV 112/2021)</b></div>
+        <ul style="margin-top:6px">
+          <li>Số phiếu nhận: <b><span data-bind="nhan">0</span></b></li>
+          <li>Số phiếu phát ra (lần đầu): <b><span data-bind="phat">0</span></b>; Số phiếu phát thêm do đổi (gạch hỏng): <b><span data-bind="doi">0</span></b>; Số phiếu còn lại không dùng: <b><span data-bind="khongdung">0</span></b> — <i>Đối chiếu:</i> <span data-bind="kk1">Đang tính…</span></li>
+          <li>Số phiếu thu vào (trong hòm): <b><span data-bind="thuvao">0</span></b> = Hợp lệ <b><span data-bind="T">0</span></b> + Không hợp lệ <b><span data-bind="khonghl">0</span></b></li>
+          <li>Số cử tri đã tham gia bỏ phiếu: <b><span data-bind="cutri">0</span></b></li>
+        </ul>
+        <div><b>II. Thống kê phiếu hợp lệ</b>: N3=<span data-bind="N3">0</span>, N2=<span data-bind="N2">0</span>, N1=<span data-bind="N1">0</span> ⇒ T=<b><span data-bind="T">0</span></b>; V_tổng=<b><span data-bind="Vt">0</span></b>; G_tổng=<b><span data-bind="Gt">0</span></b> (5·T = V + G: <span data-bind="eq5T">Đang tính…</span>)</div>
+        <div><b>III. Số phiếu cho từng ứng cử viên</b> (tổng phải bằng V_tổng):</div>
+        <table style="width:100%; border-collapse:collapse; margin-top:6px">
+          <thead><tr><th style="border:1px solid #ddd; padding:6px">STT</th><th style="border:1px solid #ddd; padding:6px">Họ tên</th><th style="border:1px solid #ddd; padding:6px">Số phiếu</th></tr></thead>
+          <tbody id="bbTable"></tbody>
+        </table>
+        <div style="margin-top:6px">Tổng theo ứng viên: <b><span data-bind="sumV">0</span></b> (so với V_tổng: <b><span data-bind="Vt">0</span></b>)</div>
+        <div><b>IV. Xác định kết quả</b>: Quota = ⌊T/2⌋ + 1 = <b><span data-bind="quota">0</span></b>; số ứng viên đạt Quota: <b><span data-bind="numPassed">0</span></b>. Trúng cử: lấy tối đa 3 người có số phiếu ≥ Quota; hòa phiếu xử lý theo tuổi theo luật.</div>
+        <br>
+        <div><b>V. Niêm phong & lập biên bản</b></div>
+        <ul>
+          <li>Hòm phiếu được mở/khóa/niêm phong theo đúng quy định; số phiếu không sử dụng và phiếu đổi được niêm phong kèm biên bản.</li>
+          <li>Biên bản được lập thành ...... bản, có giá trị như nhau.</li>
+        </ul>
+        <div style="display:flex; gap:24px; justify-content:space-between; margin-top:10px">
+          <div style="flex:1">
+            <div style="font-weight:700">TỔ TRƯỞNG</div>
+            <div style="font-size:12px; color:#666">(Ký, ghi rõ họ tên)</div>
+            <br><br><br>
+            <div><b>Họ tên:</b> ........................................</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:700">THƯ KÝ</div>
+            <div style="font-size:12px; color:#666">(Ký, ghi rõ họ tên)</div>
+            <br><br><br>
+            <div><b>Họ tên:</b> ........................................</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:700">ĐẠI DIỆN UB MTTQ</div>
+            <div style="font-size:12px; color:#666">(Ký, ghi rõ họ tên)</div>
+            <br><br><br>
+            <div><b>Họ tên:</b> ........................................</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const el = (id)=>document.getElementById(id);
+  const nameIds = ["nameA","nameB","nameC","nameD","nameE"];
+  const tbody = el("tbodyVotes"), rankTbody = el("rankTbody");
+  const banner = el("banner"), bannerText = el("bannerText");
+  const kT = el("kT"), kV = el("kV"), kG = el("kG");
+  const quota = el("quota"), numPassed = el("numPassed"), needMore = el("needMore");
+
+  // Build candidate rows (single-tổ)
+  const cands = nameIds.map((nid,i)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span id="lbl${i}">—</span></td>
+      <td><input id="v${i}" type="number" step="1" min="0" placeholder="" style="width:140px"></td>
+      <td class="muted"><span id="lim${i}">≤ 0</span></td>
+      <td><span id="st${i}" class="pill warn">Chưa nhập</span></td>
+    `;
+    tbody.appendChild(tr);
+    return {
+      nameInput: el(nid),
+      nameLabel: el(`lbl${i}`),
+      voteInput: el(`v${i}`),
+      limitLabel: el(`lim${i}`),
+      statePill: el(`st${i}`),
+    };
+  });
+
+  const sumVpill = el("sumVpill"), eq5Tpill = el("eq5Tpill"), boundsPill = el("boundsPill");
+  const coreIds = ["N3","N2","N1"];
+  const invIds  = ["nhan","phat","doi","khongdung","thuvao","khonghl","cutri"];
+  const infoIds = ["toSo","khuVuc","capBauCu","mauSo","thoiGianBB","diaDiem"];
+
+  function iv(v){
+    if (v === "" || v === null || v === undefined) return 0;
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.floor(n));
+  }
+  function fmt(n){ return new Intl.NumberFormat('vi-VN').format(n); }
+  function setPill(pill, ok, tOK, tBad){
+    pill.textContent = ok ? (tOK||pill.textContent) : (tBad||pill.textContent);
+    pill.className = "pill " + (ok ? "ok" : "bad");
+  }
+
+  // Live label updates
+  nameIds.forEach((id,i)=>{
+    el(id).addEventListener("input", ()=>{
+      cands[i].nameLabel.textContent = (el(id).value.trim() || "—");
+      render(false);
+    });
+  });
+  infoIds.forEach(id=> el(id).addEventListener("input", ()=>render(false)));
+  coreIds.concat(invIds).forEach(id=> el(id).addEventListener("input", ()=>render(false)));
+  cands.forEach(c=> c.voteInput.addEventListener("input", ()=>render(false)));
+
+  function compute(){
+    const N3 = iv(el("N3").value);
+    const N2 = iv(el("N2").value);
+    const N1 = iv(el("N1").value);
+    const T  = N3 + N2 + N1;
+    const Vt = 3*N3 + 2*N2 + 1*N1;
+    const Gt = 2*N3 + 3*N2 + 4*N1;
+    const Q  = Math.floor(T/2) + 1;
+
+    const votes = cands.map(o=>iv(o.voteInput.value));
+    const sumVotes = votes.reduce((a,b)=>a+b,0);
+
+    // Inventory
+    const I = Object.fromEntries(invIds.map(id=>[id, iv(el(id).value)]));
+    return {N3,N2,N1,T,Vt,Gt,Q,votes,sumVotes,I};
+  }
+
+  function render(showBanner){
+    const {N3,N2,N1,T,Vt,Gt,Q,votes,sumVotes,I} = compute();
+
+    // stats
+    kT.textContent = fmt(T);
+    kV.textContent = fmt(Vt);
+    kG.textContent = fmt(Gt);
+    quota.textContent = fmt(Q);
+
+    let allWithin = true;
+    cands.forEach((c,i)=>{
+      c.limitLabel.textContent = "≤ " + fmt(T);
+      const ok = votes[i] <= T;
+      allWithin = allWithin && ok && votes[i] >= 0;
+      const entered = c.voteInput.value !== "";
+      c.statePill.textContent = entered ? (ok ? "OK" : "Vượt T") : "Chưa nhập";
+      c.statePill.className = "pill " + (entered ? (ok ? "ok" : "bad") : "warn");
+    });
+
+    // checks
+    const chk1 = (sumVotes === Vt);
+    const chk2 = (5*T === Vt + Gt);
+    const chk3 = allWithin;
+
+    setPill(sumVpill, chk1, "∑ ứng viên = V_tổng (OK)", "∑ ứng viên ≠ V_tổng (SAI)");
+    setPill(eq5Tpill, chk2, "5·T = V + G (OK)", "5·T ≠ V + G (SAI)");
+    setPill(boundsPill, chk3, "Mỗi ứng viên ≤ T (OK)", "Có ứng viên > T (SAI)");
+
+    // banner
+    if (showBanner){
+      // Inventory checks
+      const kk1_ok = (I.nhan === I.phat + I.doi + I.khongdung);
+      const kk2_ok = (I.thuvao === T + I.khonghl);
+      const kk3_ok = (I.cutri === I.thuvao);
+      const allOK = chk1 && chk2 && chk3 && kk1_ok && kk2_ok && kk3_ok;
+      banner.className = "banner " + (allOK ? "ok":"bad") + " no-print";
+      bannerText.textContent = allOK ? "Kiểm phiếu hợp lệ (tất cả kiểm tra chéo & kiểm kê đều đúng)"
+                                     : "kiểm phiếu sai; cần kiểm phiếu lại";
+    }
+
+    // ranking
+    const labeled = votes.map((v,i)=>({
+      name: (el(nameIds[i]).value.trim() || "—"),
+      v, pass: v >= Q
+    }));
+    labeled.sort((a,b)=> b.v - a.v || a.name.localeCompare(b.name));
+    rankTbody.innerHTML = "";
+    let passed = 0;
+    labeled.forEach((row,idx)=>{
+      if(row.pass) passed++;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${idx+1}</td><td>${row.name}</td><td>${fmt(row.v)}</td><td>${row.pass ? "≥ Quota" : ""}</td>`;
+      rankTbody.appendChild(tr);
+    });
+    numPassed.textContent = fmt(passed);
+    needMore.textContent = passed>=3 ? "0" : String(Math.max(0,3-passed));
+
+    // Bind to printable
+    const bb = document.getElementById("bbPreview");
+    const bindMap = {
+      toSo: el("toSo").value.trim() || "……",
+      khuVuc: el("khuVuc").value.trim() || "……",
+      capBauCu: el("capBauCu").value,
+      mauSo: el("mauSo").value.trim() || "……",
+      thoiGianBB: el("thoiGianBB").value.trim() || "……",
+      diaDiem: el("diaDiem").value.trim() || "……",
+      nhan: fmt(I.nhan), phat: fmt(I.phat), doi: fmt(I.doi), khongdung: fmt(I.khongdung),
+      thuvao: fmt(I.thuvao), khonghl: fmt(I.khonghl), cutri: fmt(I.cutri),
+      N3: fmt(N3), N2: fmt(N2), N1: fmt(N1), T: fmt(T), Vt: fmt(Vt), Gt: fmt(Gt),
+      quota: fmt(Q), numPassed: fmt(passed),
+      kk1: (I.nhan === I.phat + I.doi + I.khongdung) ? "KHỚP" : "KHÔNG KHỚP",
+      eq5T: (5*T === Vt + Gt) ? "ĐÚNG" : "SAI",
+      sumV: fmt(sumVotes)
+    };
+    Array.from(bb.querySelectorAll("[data-bind]")).forEach(span=>{
+      const k = span.getAttribute("data-bind");
+      if (bindMap.hasOwnProperty(k)) span.textContent = bindMap[k];
+    });
+
+    // candidate table
+    const bbTable = document.getElementById("bbTable");
+    bbTable.innerHTML = "";
+    labeled.forEach((row, idx)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td style="border:1px solid #ddd; padding:6px">${idx+1}</td>
+                      <td style="border:1px solid #ddd; padding:6px">${row.name}</td>
+                      <td style="border:1px solid #ddd; padding:6px">${fmt(row.v)}</td>`;
+      bbTable.appendChild(tr);
+    });
+  }
+
+  function exportCSV(){
+    const {N3,N2,N1,T,Vt,Gt,Q,votes,sumVotes,I} = compute();
+    const names = nameIds.map(id=> (el(id).value.trim()||"—"));
+    const rows = [["UngCuVien","Phieu"]]
+      .concat(names.map((n,i)=>[n, votes[i]]))
+      .concat([[],
+        ["N3",N3],["N2",N2],["N1",N1],["T",T],["V_tong",Vt],["G_tong",Gt],["Quota",Q],
+        [],["Kiem_ke_Nhan",I.nhan],["Kiem_ke_Phat",I.phat],["Kiem_ke_Doi",I.doi],
+        ["Kiem_ke_KhongDung",I.khongdung],["Kiem_ke_ThuVao",I.thuvao],["KhongHopLe",I.khonghl],["CuTriThamGia",I.cutri],
+        [],["CHECK_sumVotes_eq_V", sumVotes===Vt ? "OK" : "SAI"],
+        ["CHECK_5T_eq_V+G", (5*T === Vt+Gt) ? "OK" : "SAI"],
+        ["CHECK_Nhan_eq_Phat+Doi+KhongDung", (I.nhan===I.phat+I.doi+I.khongdung) ? "OK":"SAI"],
+        ["CHECK_ThuVao_eq_T+KhongHL", (I.thuvao===T+I.khonghl) ? "OK" : "SAI"],
+        ["CHECK_CuTri_eq_ThuVao", (I.cutri===I.thuvao) ? "OK" : "SAI"]
+      ]);
+    const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "kiem_phieu_day_du.csv"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  }
+
+  // Multi–tổ logic
+  const mBody = document.getElementById("multiBody");
+  const mTotals = {
+    N3: el("mN3"), N2: el("mN2"), N1: el("mN1"), T: el("mT"),
+    A: el("mA"), B: el("mB"), C: el("mC"), D: el("mD"), E: el("mE"),
+    SumV: el("mSumV"), Vt: el("mVt")
+  };
+
+  function addRow(label){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input class="mt_to" type="text" placeholder="${label||''}" style="width:90px"></td>
+      <td><input class="mt_n3" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_n2" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_n1" type="number" min="0" step="1" style="width:90px"></td>
+      <td class="mt_t">0</td>
+      <td><input class="mt_a" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_b" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_c" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_d" type="number" min="0" step="1" style="width:90px"></td>
+      <td><input class="mt_e" type="number" min="0" step="1" style="width:90px"></td>
+      <td class="mt_sumv">0</td>
+      <td class="mt_vt">0</td>
+    `;
+    mBody.appendChild(tr);
+    ["mt_n3","mt_n2","mt_n1","mt_a","mt_b","mt_c","mt_d","mt_e"].forEach(cls=>{
+      tr.querySelectorAll("."+cls).forEach(inp=> inp.addEventListener("input", multiCompute));
+    });
+  }
+
+  function multiCompute(){
+    let sN3=0,sN2=0,sN1=0,sT=0,sA=0,sB=0,sC=0,sD=0,sE=0,sSumV=0,sVt=0;
+    Array.from(mBody.querySelectorAll("tr")).forEach(tr=>{
+      const N3 = iv(tr.querySelector(".mt_n3").value);
+      const N2 = iv(tr.querySelector(".mt_n2").value);
+      const N1 = iv(tr.querySelector(".mt_n1").value);
+      const A  = iv(tr.querySelector(".mt_a").value);
+      const B  = iv(tr.querySelector(".mt_b").value);
+      const C  = iv(tr.querySelector(".mt_c").value);
+      const D  = iv(tr.querySelector(".mt_d").value);
+      const E  = iv(tr.querySelector(".mt_e").value);
+      const T  = N3 + N2 + N1;
+      const Vt = 3*N3 + 2*N2 + 1*N1;
+      const sumV = A+B+C+D+E;
+
+      tr.querySelector(".mt_t").textContent = fmt(T);
+      tr.querySelector(".mt_vt").textContent = fmt(Vt);
+      tr.querySelector(".mt_sumv").textContent = fmt(sumV);
+      // aggregate
+      sN3+=N3; sN2+=N2; sN1+=N1; sT+=T; sA+=A; sB+=B; sC+=C; sD+=D; sE+=E; sSumV+=sumV; sVt+=Vt;
+    });
+    mTotals.N3.textContent = fmt(sN3);
+    mTotals.N2.textContent = fmt(sN2);
+    mTotals.N1.textContent = fmt(sN1);
+    mTotals.T.textContent  = fmt(sT);
+    mTotals.A.textContent  = fmt(sA);
+    mTotals.B.textContent  = fmt(sB);
+    mTotals.C.textContent  = fmt(sC);
+    mTotals.D.textContent  = fmt(sD);
+    mTotals.E.textContent  = fmt(sE);
+    mTotals.SumV.textContent = fmt(sSumV);
+    mTotals.Vt.textContent = fmt(sVt);
+  }
+
+  document.getElementById("btnAddTo").addEventListener("click", ()=> addRow("Tổ …"));
+  document.getElementById("btnDelTo").addEventListener("click", ()=>{
+    const trs = mBody.querySelectorAll("tr");
+    if (trs.length>0){ trs[trs.length-1].remove(); multiCompute(); }
+  });
+
+  // Buttons
+  el("btnCheck").addEventListener("click", ()=>render(true));
+  el("btnCSV").addEventListener("click", exportCSV);
+  el("btnPrint").addEventListener("click", ()=>window.print());
+
+  // Initial rows for multi
+  addRow("Tổ 1");
+  addRow("Tổ 2");
+  multiCompute();
+
+  // Initial render
+  render(false);
+})();
+</script>
+</body>
+</html>
